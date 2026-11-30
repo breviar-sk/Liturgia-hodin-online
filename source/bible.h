@@ -16,11 +16,11 @@
 const char* bible_references_default[POCET_JAZYKOV + 1] =
 {
 	"https://dkc.kbs.sk/dkc.php?in=",
-	"",
+	"https://bible.liturgie.cz/hledat?q=",
 	"",
 	"https://www.vatican.va/archive/bible/nova_vulgata/documents/",
 	"",
-	"",
+	"https://bible.liturgie.cz/hledat?q=",
 	"https://szentiras.hu/szit/",
 	"",
 	"",
