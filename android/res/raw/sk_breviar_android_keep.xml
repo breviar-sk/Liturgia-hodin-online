@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- NativeSettings resolves language labels by name using the backend XML. -->
+<resources xmlns:tools="http://schemas.android.com/tools"
+    tools:keep="@string/lang_*" />

@@ -11,6 +11,21 @@ To build:
 $ download-and-build-assets
 $ gradle assembleRelease
 
+Release optimization:
+
+Release APKs and app bundles use R8 code shrinking, optimization and name
+obfuscation, together with resource shrinking. Debug builds keep their original
+names and resources. The default Android keep rules preserve JNI entry points
+and @JavascriptInterface methods; proguard.cfg also preserves Server.reader
+and Server.checkfile, which are called by name from source/android.cpp.
+res/raw/sk_breviar_android_keep.xml retains language labels resolved by name.
+
+Archive build/outputs/mapping/release/mapping.txt with each release and upload
+it to Play Console when distributing APKs. Gradle includes the mapping in app
+bundles automatically. Keep the exact mapping from the distributed build so
+crash reports can be retraced. These rules do not change the minimum Android
+version or require changes to the C++ renderer.
+
 Language selection:
 
 The Language menu follows SupportedLanguages in Server's XML settings export.
@@ -128,6 +143,14 @@ Verification:
 $ make -C testing settings  # CGI settings integration checks
 $ make -C testing taps  # Real Chromium mouse/touch events (requires websocket-client)
 $ gradle testDebugUnitTest assembleDebug  # Android lifecycle and navigation tests
+$ make -C testing release-check  # Check an assembled release APK; needs SDK apkanalyzer
+
+release-check inspects the optimized APK's DEX definitions and R8 mapping to
+verify JNI class/method names, JavaScript methods and annotations, and language
+labels loaded by name. It also reports the total uncompressed DEX size. Override
+APK_ANALYZER, RELEASE_APK or RELEASE_MAPPING when using other tool/artifact paths.
+Before publishing, also test the optimized release on a device: ordinary debug
+unit tests do not execute the native backend or the R8-transformed code.
 
 On an e-reader, check settings > device > e-ink, Back through XML submenus,
 page buttons/volume keys, tap thirds, calendar links/fields, selection and pinch,
