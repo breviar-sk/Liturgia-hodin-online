@@ -99,6 +99,7 @@ test-rendering: $(TARGET) $(TEST_DIR)/prayer-renderer-test
 	$(TEST_DIR)/prayer-renderer-test
 	python3 tests/prayer-references-test.py $(abspath $(TARGET))
 	python3 tests/compline-options-test.py $(abspath $(TARGET))
+	python3 tests/invitatory-options-test.py $(abspath $(TARGET))
 	python3 tests/static-text-test.py $(abspath $(TARGET))
 
 $(TEST_DIR)/template-reader-test: tests/template-reader-test.cpp template-reader.cpp template-reader.h utf8-utils.cpp mystring.cpp

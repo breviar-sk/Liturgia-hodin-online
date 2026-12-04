@@ -111,7 +111,7 @@ class SettingsXmlTest(unittest.TestCase):
                 self.assertEqual(actual['prayers.common'].attrib['ValueAttribute'], 'Id')
                 seen.update({key: node.tag for key, node in actual.items()})
         self.assertEqual(list(seen.values()).count('MenuGroup'), 26)
-        self.assertEqual(list(seen.values()).count('MenuItem'), 100)
+        self.assertEqual(list(seen.values()).count('MenuItem'), 101)
 
     def test_palette_submenus_and_complete_presets(self):
         for root in self.exports.values():
@@ -160,14 +160,14 @@ class SettingsXmlTest(unittest.TestCase):
 
     def test_option_words_masks_overrides_and_decimal_places(self):
         variants = [{}, {'o0': '0', 'of0v': '1', 'o3': '1'},
-                    {'o0': '2097151', 'o1': '2097151', 'o2': '131071',
+                    {'o0': '2097151', 'o1': '4194303', 'o2': '131071',
                      'o5': '2097151', 'o6': '12345678901'}]
         for params in variants:
             with self.subTest(params=params):
                 options = export(**params).find('Options')
                 self.assertEqual([g.get('Name') for g in options],
                                  ['o0', 'o1', 'o2', 'o3', 'o5', 'o6'])
-                self.assertEqual([len(g) for g in options], [21, 21, 17, 0, 21, 11])
+                self.assertEqual([len(g) for g in options], [21, 22, 17, 0, 21, 11])
                 for group in options:
                     self.assertEqual(set(group.attrib), {'Name', 'Value', 'ForceName', 'Text'})
                     word = int(group.attrib['Value'])
@@ -210,6 +210,21 @@ class SettingsXmlTest(unittest.TestCase):
                     menu = by_key(root.find('Menu'))
                     self.assertEqual(menu['prayers.penitential-act'].attrib['OptionRef'], option.tag)
         self.assertNotIn('prayers.penitential-act', by_key(export('hu', dl='sk').find('Menu')))
+
+    def test_invitatory_introduction_has_an_independent_bit_and_override(self):
+        for language in self.exports:
+            for value in (0, 1):
+                with self.subTest(language=language, value=value):
+                    root = export(language, o1=2 | 1048576 | ((1 - value) * 2097152),
+                                  of1iu=value)
+                    option = root.find('Options/*/BitOpt1InvitatoryIntroduction')
+                    self.assertEqual(option.attrib['Id'], '2097152')
+                    self.assertEqual(option.attrib['ForceName'], 'of1iu')
+                    self.assertEqual(option.text, str(value))
+                    self.assertEqual(root.find('Options/*/BitOpt1Rubrics').text, '1')
+                    self.assertEqual(root.find('Options/*/BitOpt1ComplinePenitentialAct').text, '1')
+                    menu = by_key(root.find('Menu'))
+                    self.assertEqual(menu['prayers.invitatory-introduction'].attrib['OptionRef'], option.tag)
 
     def test_english_labels_and_empty_reset_values(self):
         menu = by_key(self.exports['en'].find('Menu'))

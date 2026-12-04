@@ -2150,6 +2150,7 @@ void interpretParameter(prayer::RenderState& state, short int typ, short int mod
 		|| (equals(paramname, PARAM_JE_VIGILIA_BEGIN)) || (equals(paramname, PARAM_JE_VIGILIA_END))
 		|| (equals(paramname, PARAM_KOMPLETORIUM_DVA_ZALMY_BEGIN)) || (equals(paramname, PARAM_KOMPLETORIUM_DVA_ZALMY_END))
 		|| (equals(paramname, PARAM_UKON_KAJ_BEGIN)) || (equals(paramname, PARAM_UKON_KAJ_END))
+		|| (equals(paramname, PARAM_INVITAT_UVOD_BEGIN)) || (equals(paramname, PARAM_INVITAT_UVOD_END))
 		|| (equals(paramname, PARAM_RUBRIKA_BEGIN)) || (equals(paramname, PARAM_RUBRIKA_END))
 		|| (equals(paramname, PARAM_VN_VYNECHAJ_BEGIN)) || (equals(paramname, PARAM_VN_VYNECHAJ_END))
 		|| (equals(paramname, PARAM_COPYRIGHT_BEGIN)) || (equals(paramname, PARAM_COPYRIGHT_END))
@@ -2246,6 +2247,10 @@ void interpretParameter(prayer::RenderState& state, short int typ, short int mod
 		}
 		else if (equals(paramname, PARAM_UKON_KAJ_BEGIN) || equals(paramname, PARAM_UKON_KAJ_END)) {
 			podmienka = podmienka && useWhenGlobalOption(OPT_1_CASTI_MODLITBY, BIT_OPT_1_UKON_KAJ);
+			exportovat_html_note = ANO;
+		}
+		else if (equals(paramname, PARAM_INVITAT_UVOD_BEGIN) || equals(paramname, PARAM_INVITAT_UVOD_END)) {
+			podmienka = podmienka && useWhenGlobalOption(OPT_1_CASTI_MODLITBY, BIT_OPT_1_INVITAT_UVOD);
 			exportovat_html_note = ANO;
 		}
 		else if (startsWith(paramname, (char *)KEYWORD_RUBRIKA)) {
@@ -2480,6 +2485,7 @@ void interpretParameter(prayer::RenderState& state, short int typ, short int mod
 		|| (equals(paramname, PARAM_SLAVAOTCU))
 		|| (equals(paramname, PARAM_RESPONZ))
 		|| (equals(paramname, PARAM_ZOBRAZ_UKON_KAJ))
+		|| (equals(paramname, PARAM_ZOBRAZ_INVITAT_UVOD))
 		|| (equals(paramname, PARAM_NADPIS))
 		|| (equals(paramname, PARAM_KRATSIE_PROSBY))
 		|| (equals(paramname, PARAM_VAR_CITANIE2))
@@ -2679,6 +2685,11 @@ void interpretParameter(prayer::RenderState& state, short int typ, short int mod
 			bit = BIT_OPT_1_UKON_KAJ;
 			sprintf(popis_show, "%s %s", html_text_option_skryt[_global_jazyk], html_text_opt_1_ukon_kaj[_global_jazyk]);
 			sprintf(popis_hide, "%s %s", html_text_option_zobrazit[_global_jazyk], html_text_opt_1_ukon_kaj[_global_jazyk]);
+		}
+		else if (equals(paramname, PARAM_ZOBRAZ_INVITAT_UVOD)) {
+			bit = BIT_OPT_1_INVITAT_UVOD;
+			sprintf(popis_show, "%s %s", html_text_option_skryt[_global_jazyk], html_text_opt_1_invitat_uvod[_global_jazyk]);
+			sprintf(popis_hide, "%s %s", html_text_option_zobrazit[_global_jazyk], html_text_opt_1_invitat_uvod[_global_jazyk]);
 		}
 		else if (equals(paramname, PARAM_NADPIS)) {
 			bit = BIT_OPT_1_RUBRIKY;
@@ -9076,6 +9087,7 @@ void _export_main_formular(short int den, short int mesiac, short int rok, short
 			_export_main_formular_checkbox(OPT_1_CASTI_MODLITBY, BIT_OPT_1_SLAVA_OTCU, STR_FORCE_BIT_OPT_1_SL, html_text_opt_1_slava_otcu[_global_jazyk], html_text_opt_1_slava_otcu_explain[_global_jazyk]);
 
 			_export_main_formular_checkbox(OPT_1_CASTI_MODLITBY, BIT_OPT_1_UKON_KAJ, STR_FORCE_BIT_OPT_1_UKON_KAJ, html_text_opt_1_ukon_kaj[_global_jazyk], STR_EMPTY);
+			_export_main_formular_checkbox(OPT_1_CASTI_MODLITBY, BIT_OPT_1_INVITAT_UVOD, STR_FORCE_BIT_OPT_1_INVITAT_UVOD, html_text_opt_1_invitat_uvod[_global_jazyk], STR_EMPTY);
 
 			// pole (checkbox) WWW_/STR_FORCE_BIT_OPT_1_RUB
 			_export_main_formular_checkbox(OPT_1_CASTI_MODLITBY, BIT_OPT_1_RUBRIKY, STR_FORCE_BIT_OPT_1_RUB, html_text_opt_1_rubriky[_global_jazyk], html_text_opt_1_rubriky_explain[_global_jazyk]);
@@ -9110,6 +9122,7 @@ void _export_main_formular(short int den, short int mesiac, short int rok, short
 			Export(HTML_FORM_INPUT_HIDDEN " name=\"%s\" value=\"%d\"" HTML_FORM_INPUT_END "\n", STR_FORCE_BIT_OPT_1_CHV, (isGlobalOptionForce(OPT_1_CASTI_MODLITBY, BIT_OPT_1_CHVALOSPEVY)) ? ANO : NIE);
 			Export(HTML_FORM_INPUT_HIDDEN " name=\"%s\" value=\"%d\"" HTML_FORM_INPUT_END "\n", STR_FORCE_BIT_OPT_1_SL, (isGlobalOptionForce(OPT_1_CASTI_MODLITBY, BIT_OPT_1_SLAVA_OTCU)) ? ANO : NIE);
 			Export(HTML_FORM_INPUT_HIDDEN " name=\"%s\" value=\"%d\"" HTML_FORM_INPUT_END "\n", STR_FORCE_BIT_OPT_1_UKON_KAJ, isGlobalOptionForce(OPT_1_CASTI_MODLITBY, BIT_OPT_1_UKON_KAJ) ? ANO : NIE);
+			Export(HTML_FORM_INPUT_HIDDEN " name=\"%s\" value=\"%d\"" HTML_FORM_INPUT_END "\n", STR_FORCE_BIT_OPT_1_INVITAT_UVOD, isGlobalOptionForce(OPT_1_CASTI_MODLITBY, BIT_OPT_1_INVITAT_UVOD) ? ANO : NIE);
 			Export(HTML_FORM_INPUT_HIDDEN " name=\"%s\" value=\"%d\"" HTML_FORM_INPUT_END "\n", STR_FORCE_BIT_OPT_1_RUB, (isGlobalOptionForce(OPT_1_CASTI_MODLITBY, BIT_OPT_1_RUBRIKY)) ? ANO : NIE);
 			Export(HTML_FORM_INPUT_HIDDEN " name=\"%s\" value=\"%d\"" HTML_FORM_INPUT_END "\n", STR_FORCE_BIT_OPT_1_OT, (isGlobalOptionForce(OPT_1_CASTI_MODLITBY, BIT_OPT_1_OTCENAS)) ? ANO : NIE);
 			Export(HTML_FORM_INPUT_HIDDEN " name=\"%s\" value=\"%d\"" HTML_FORM_INPUT_END "\n", STR_FORCE_BIT_OPT_1_TD, (isGlobalOptionForce(OPT_1_CASTI_MODLITBY, BIT_OPT_1_TEDEUM)) ? ANO : NIE);

@@ -779,6 +779,14 @@ extern short int query_type; // contains constants PRM_...
 #define STR_FORCE_BIT_OPT_1_UKON_KAJ "of1uk"
 #endif
 
+// optional introductory prayer before the Invitatory
+#define FORCE_BIT_OPT_1_INVITAT_UVOD 156
+#ifdef LONG_PARAM_NAMES
+#define STR_FORCE_BIT_OPT_1_INVITAT_UVOD "FORCE_BIT_OPT_1_INVITAT_UVOD"
+#else
+#define STR_FORCE_BIT_OPT_1_INVITAT_UVOD "of1iu"
+#endif
+
 // žalmy zo sviatku
 #define FORCE_BIT_OPT_1_SPOMIENKA_SPOL_CAST 79
 #ifdef LONG_PARAM_NAMES
@@ -1443,6 +1451,7 @@ extern short int query_type; // contains constants PRM_...
 #define XML_BIT_OPT_1_ZOBRAZ_OTCENAS_UVOD       "BitOpt1IntroPaterNoster"
 
 #define XML_BIT_OPT_1_UKON_KAJ                 "BitOpt1ComplinePenitentialAct"
+#define XML_BIT_OPT_1_INVITAT_UVOD             "BitOpt1InvitatoryIntroduction"
 
 // POCET_OPT_2_HTML_EXPORT
 #define XML_BIT_OPT_2_ISO_DATUM                 "BitOpt2ISOFormat"

@@ -3356,6 +3356,23 @@ const char* html_text_opt_1_slava_otcu_explain[POCET_JAZYKOV + 1] =
 	/* STRING_2_FOR_NEW_LANGUAGE */
 };
 
+const char* html_text_opt_1_invitat_uvod[POCET_JAZYKOV + 1] =
+{
+	"úvodnú modlitbu v invitatóriu", // also follows "show/hide" in inline links
+	"úvodní modlitbu v invitatoriu",
+	"introductory prayer before the Invitatory",
+	"orationem ante Invitatorium",
+	"",
+	"úvodní modlitbu v invitatoriu",
+	"kezdő imát az Imádságra hívás előtt",
+	"" /* ru_text */,
+	"" /* by_text */,
+	"undirbúningsbæn fyrir inngöngusöng",
+	"oración inicial del Invitatorio",
+	"Allahı mədh etməyə dəvətdən əvvəl giriş duasını",
+	/* STRING_2_FOR_NEW_LANGUAGE */
+};
+
 const char* html_text_opt_1_ukon_kaj[POCET_JAZYKOV + 1] =
 {
 	"úkon kajúcnosti v kompletóriu",

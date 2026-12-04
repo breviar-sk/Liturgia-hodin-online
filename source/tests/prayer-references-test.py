@@ -73,11 +73,14 @@ class PrayerReferencesTest(unittest.TestCase):
                                    if re.search(r'\b95\b', text(caption))]
                     self.assertTrue(matches, 'Expected canticle/psalm citation is missing')
                     for caption in matches:
-                        # Empty configured providers formerly produced broken relative URLs.
-                        if language in ('cz', 'c2', 'is', 'es', 'az'):
+                        # Hungarian links are deliberately disabled; the other
+                        # languages here have no configured reference provider.
+                        if language in ('hu', 'is', 'es', 'az'):
                             self.assertNotIn('<a href="', caption)
                         else:
                             self.assertIn('<a href="', caption)
+                        if language in ('cz', 'c2'):
+                            self.assertIn('href="https://bible.liturgie.cz/hledat?q=', caption)
                         self.assertNotIn('{r', caption)
                         self.assertNotIn('{/r}', caption)
 
