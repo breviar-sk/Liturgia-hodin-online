@@ -17,7 +17,7 @@
   android:background="?attr/colorPrimary">
 </androidx.appcompat.widget.Toolbar>
 
-<WebView
+<sk.breviar.android.PagingWebView
   android:id="@+id/dialog_webview"
   android:layout_width="match_parent" android:layout_height="match_parent"
   android:paddingLeft="4dip" android_paddingRight="4dip" android:layout_weight="1"

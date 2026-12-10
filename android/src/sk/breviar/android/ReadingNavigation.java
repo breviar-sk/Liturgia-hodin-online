@@ -2,10 +2,14 @@ package sk.breviar.android;
 
 import android.content.Context;
 import android.content.SharedPreferences;
+import android.view.KeyEvent;
 
 /** Device-local paging controls, retaining the renderer's existing arrow option. */
 final class ReadingNavigation {
   private static final String PREFERENCE = "reading_navigation";
+  private static final String PAGE_OVERLAP = "page_overlap_percent";
+  static final int DEFAULT_OVERLAP = 5;
+  static final int MAX_OVERLAP = 50;
 
   enum Mode {
     SCROLL("scroll", R.string.navigation_scroll),
@@ -22,6 +26,23 @@ final class ReadingNavigation {
   }
 
   private ReadingNavigation() {}
+
+  static int overlap(Context context) {
+    return context.getSharedPreferences(Util.prefname, 0).getInt(PAGE_OVERLAP, DEFAULT_OVERLAP);
+  }
+
+  static void setOverlap(Context context, int percent) {
+    context.getSharedPreferences(Util.prefname, 0).edit()
+        .putInt(PAGE_OVERLAP, Math.max(0, Math.min(MAX_OVERLAP, percent))).apply();
+  }
+
+  static int pageDirection(Context context, int key) {
+    if (key == KeyEvent.KEYCODE_PAGE_UP) return -1;
+    if (key == KeyEvent.KEYCODE_PAGE_DOWN) return 1;
+    if (key == KeyEvent.KEYCODE_VOLUME_UP && BreviarApp.getVolButtons(context)) return -1;
+    if (key == KeyEvent.KEYCODE_VOLUME_DOWN && BreviarApp.getVolButtons(context)) return 1;
+    return 0;
+  }
 
   static Mode get(Context context) {
     return get(context, new UrlOptions(BreviarApp.getUrlOptions(context)));

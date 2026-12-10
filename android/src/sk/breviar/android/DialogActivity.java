@@ -5,6 +5,7 @@ import android.content.Intent;
 import android.os.Build;
 import android.os.Bundle;
 import androidx.appcompat.widget.Toolbar;
+import android.view.KeyEvent;
 import android.view.View;
 import android.webkit.JavascriptInterface;
 import android.webkit.WebView;
@@ -17,7 +18,7 @@ public class DialogActivity extends AppearanceActivity {
     BreviarApp.applyCustomLocale(this);
   }
   
-  WebView wv;
+  PagingWebView wv;
   TapNavigation tapNavigation;
   private Server ownedServer;
 
@@ -32,7 +33,7 @@ public class DialogActivity extends AppearanceActivity {
     public void pageUp() {
       parent.runOnUiThread(new Runnable() {
         public void run() {
-          EinkUi.page(parent.wv, false);
+          parent.wv.page(false);
         }
       });
     }
@@ -41,7 +42,7 @@ public class DialogActivity extends AppearanceActivity {
     public void pageDown() {
       parent.runOnUiThread(new Runnable() {
         public void run() {
-          EinkUi.page(parent.wv, true);
+          parent.wv.page(true);
         }
       });
     }
@@ -95,9 +96,9 @@ public class DialogActivity extends AppearanceActivity {
     super.onCreate(savedInstanceState);
 
     setContentView(R.layout.dialog_activity);
-    wv = (WebView)findViewById(R.id.dialog_webview);
-    findViewById(R.id.navigation_page_up).setOnClickListener(v -> EinkUi.page(wv, false));
-    findViewById(R.id.navigation_page_down).setOnClickListener(v -> EinkUi.page(wv, true));
+    wv = (PagingWebView)findViewById(R.id.dialog_webview);
+    findViewById(R.id.navigation_page_up).setOnClickListener(v -> wv.page(false));
+    findViewById(R.id.navigation_page_down).setOnClickListener(v -> wv.page(true));
     wv.getSettings().setJavaScriptEnabled(true);
     wv.getSettings().setCacheMode(android.webkit.WebSettings.LOAD_NO_CACHE);
     wv.addJavascriptInterface(new Bridge(this), "bridge");
@@ -137,7 +138,7 @@ public class DialogActivity extends AppearanceActivity {
       url = "http://127.0.0.1:" + server.port_nonpersistent + "/" + Breviar.scriptname
           + "?" + query.getBuilder().build().getEncodedQuery();
     }
-    tapNavigation = new TapNavigation(wv, server == null ? -1 : server.port_nonpersistent, url == null, null);
+    tapNavigation = new TapNavigation(wv, server == null ? -1 : server.port_nonpersistent, url == null, null, wv::page);
     wv.setWebViewClient(new android.webkit.WebViewClient() {
       @Override public boolean shouldOverrideUrlLoading(WebView view, String url) {
         // Preserve the default external-link behavior from before a client was installed.
@@ -191,6 +192,16 @@ public class DialogActivity extends AppearanceActivity {
         parent.finish();
       }
     });
+  }
+
+  @Override
+  public boolean dispatchKeyEvent(KeyEvent event) {
+    int direction = ReadingNavigation.pageDirection(this, event.getKeyCode());
+    if (direction != 0) {
+      if (event.getAction() == KeyEvent.ACTION_DOWN) wv.page(direction > 0);
+      return true;
+    }
+    return super.dispatchKeyEvent(event);
   }
 
   @Override

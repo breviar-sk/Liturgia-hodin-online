@@ -21,7 +21,7 @@
       android:background="?attr/colorPrimary">
     </androidx.appcompat.widget.Toolbar>
 
-    <WebView android:id="@+id/wv"
+    <sk.breviar.android.PagingWebView android:id="@+id/wv"
              android:layout_width="match_parent" android:layout_height="0dp"
              android:layout_weight="1"
              android:scrollbarThumbVertical="@drawable/scrollbar"

@@ -81,7 +81,7 @@ public class Breviar extends AppearanceActivity
 
     DrawerLayout drawer;
     private ActionBarDrawerToggle drawerToggle;
-    WebView wv;
+    PagingWebView wv;
     TapNavigation tapNavigation;
     boolean htmlTapSequence;
     EditText searchEdit;
@@ -414,11 +414,11 @@ public class Breviar extends AppearanceActivity
         navigationView.getHeaderView(0).findViewById(R.id.navigation_header_icon).setVisibility(View.GONE);
       }
 
-      wv = (WebView)findViewById(R.id.wv);
+      wv = (PagingWebView)findViewById(R.id.wv);
       tapNavigation = new TapNavigation(wv, S.port, false, () -> {
         toggleFullscreen();
         updateMenu();
-      });
+      }, this::page);
       findViewById(R.id.navigation_page_up).setOnClickListener(v -> page(false));
       findViewById(R.id.navigation_page_down).setOnClickListener(v -> page(true));
       updatePagingControls();
@@ -782,10 +782,14 @@ public class Breviar extends AppearanceActivity
 
     @Override
     public boolean dispatchKeyEvent(KeyEvent event) {
+      int key = event.getKeyCode();
+      if (ReadingNavigation.pageDirection(this, key) != 0) {
+        if (event.getAction() == KeyEvent.ACTION_DOWN) return onKeyDown(key, event);
+        if (event.getAction() == KeyEvent.ACTION_UP) return onKeyUp(key, event);
+      }
       if (event.getAction() == KeyEvent.ACTION_DOWN) {
         switch (event.getKeyCode()) {
           case KeyEvent.KEYCODE_DPAD_UP: case KeyEvent.KEYCODE_DPAD_DOWN:
-          case KeyEvent.KEYCODE_PAGE_UP: case KeyEvent.KEYCODE_PAGE_DOWN:
           case KeyEvent.KEYCODE_MOVE_HOME: case KeyEvent.KEYCODE_MOVE_END:
           case KeyEvent.KEYCODE_SPACE:
             cancelScrollRestore();
@@ -878,7 +882,7 @@ public class Breviar extends AppearanceActivity
 
     private void page(boolean down) {
       cancelScrollRestore();
-      EinkUi.page(wv, down);
+      wv.page(down);
     }
 
     private void prepareSettings() {
@@ -1576,14 +1580,9 @@ public class Breviar extends AppearanceActivity
         if (handleBackPressed()) return true;
         return super.onKeyDown(keyCode, event);
       }
-      if ((keyCode == KeyEvent.KEYCODE_VOLUME_UP && BreviarApp.getVolButtons(this)) ||
-          (keyCode == KeyEvent.KEYCODE_PAGE_UP && BreviarApp.getEinkMode(this))) {
-        page(false);
-        return true;
-      }
-      if ((keyCode == KeyEvent.KEYCODE_VOLUME_DOWN && BreviarApp.getVolButtons(this)) ||
-          (keyCode == KeyEvent.KEYCODE_PAGE_DOWN && BreviarApp.getEinkMode(this))) {
-        page(true);
+      int direction = ReadingNavigation.pageDirection(this, keyCode);
+      if (direction != 0) {
+        page(direction > 0);
         return true;
       }
       if (keyCode == KeyEvent.KEYCODE_MENU) {
@@ -1615,14 +1614,7 @@ public class Breviar extends AppearanceActivity
 
     @Override
     public boolean onKeyUp(int keyCode, KeyEvent event) {
-      if (BreviarApp.getEinkMode(this) &&
-          (keyCode == KeyEvent.KEYCODE_PAGE_UP || keyCode == KeyEvent.KEYCODE_PAGE_DOWN)) return true;
-      if ((keyCode == KeyEvent.KEYCODE_VOLUME_UP) && BreviarApp.getVolButtons(this)) {
-        return true;
-      }
-      if ((keyCode == KeyEvent.KEYCODE_VOLUME_DOWN) && BreviarApp.getVolButtons(this)) {
-        return true;
-      }
+      if (ReadingNavigation.pageDirection(this, keyCode) != 0) return true;
       return super.onKeyUp(keyCode, event);
     }
 

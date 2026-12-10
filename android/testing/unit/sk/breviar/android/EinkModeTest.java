@@ -290,29 +290,42 @@ public class EinkModeTest {
     }
   }
 
-  private static class PagingView extends WebView {
-    int delta;
-    boolean animatedPage;
-    PagingView(Context context) { super(context); }
-    @Override public void scrollBy(int x, int y) { delta = y; }
-    @Override public boolean pageDown(boolean bottom) { animatedPage = true; return true; }
+  private static class PagingView extends PagingWebView {
+    PagingView(Context context) { super(context, null); }
+    @Override protected int computeVerticalScrollRange() { return 2400; }
+    @Override protected int computeVerticalScrollExtent() { return 800; }
   }
 
   @Test
-  public void pageTurnsJumpWithOverlapWhileStandardModeUsesWebViewPaging() {
+  public void pagingUsesTheConfiguredViewportOverlapAndStopsAtTheDocumentEdges() {
     PagingView view = new PagingView(context);
-    // WebView.layout delegates its bounds to Chromium, which Robolectric does not run.
-    view.setBottom(800);
     BreviarApp.setEinkMode(context, true);
-    EinkUi.page(view, true);
-    int step = view.delta;
-    assertEquals(720, step);
-    assertFalse(view.animatedPage);
-    EinkUi.page(view, false);
-    assertEquals(-step, view.delta);
+    view.page(true);
+    assertEquals(760, view.getScrollY());
+    ReadingNavigation.setOverlap(context, 20);
+    view.page(true);
+    assertEquals(1400, view.getScrollY());
+    view.page(true);
+    assertEquals(1600, view.getScrollY());
+    ReadingNavigation.setOverlap(context, 0);
+    view.page(false);
+    assertEquals(800, view.getScrollY());
+    view.page(false);
+    view.page(false);
+    assertEquals(0, view.getScrollY());
+    view.destroy();
+  }
+
+  @Test
+  public void animatedPagingUsesTheSameDistanceAndQueuesAnotherPageFromTheTarget() {
+    PagingView view = new PagingView(context);
     BreviarApp.setEinkMode(context, false);
-    EinkUi.page(view, true);
-    assertTrue(view.animatedPage);
+    ReadingNavigation.setOverlap(context, 20);
+    view.page(true);
+    assertTrue(view.getScrollY() < 640);
+    view.page(true);
+    Shadows.shadowOf(android.os.Looper.getMainLooper()).idleFor(300, java.util.concurrent.TimeUnit.MILLISECONDS);
+    assertEquals(1280, view.getScrollY());
     view.destroy();
   }
 

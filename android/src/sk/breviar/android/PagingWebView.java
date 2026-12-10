@@ -1,0 +1,61 @@
+package sk.breviar.android;
+
+import android.animation.ValueAnimator;
+import android.content.Context;
+import android.util.AttributeSet;
+import android.view.MotionEvent;
+import android.view.animation.DecelerateInterpolator;
+import android.webkit.WebView;
+
+/** Pages by a fraction of the visible viewport, in the same pixels as WebView's scroll offset. */
+public class PagingWebView extends WebView {
+  private ValueAnimator paging;
+  private int destination;
+
+  public PagingWebView(Context context, AttributeSet attrs) {
+    super(context, attrs);
+  }
+
+  void page(boolean down) {
+    int viewport = computeVerticalScrollExtent();
+    if (viewport <= 0) return;
+    int step = viewport - Math.round(viewport * (ReadingNavigation.overlap(getContext()) / 100f));
+    int start = getScrollY();
+    // A second press during an animation advances from the previous target.
+    int base = paging != null && paging.isRunning() ? destination : start;
+    stopPaging();
+    int limit = Math.max(0, computeVerticalScrollRange() - viewport);
+    destination = Math.max(0, Math.min(limit, base + (down ? step : -step)));
+    if (destination == start) return;
+    if (BreviarApp.getEinkMode(getContext())) {
+      scrollTo(getScrollX(), destination);
+      return;
+    }
+    paging = ValueAnimator.ofInt(start, destination);
+    paging.setDuration(250);
+    paging.setInterpolator(new DecelerateInterpolator());
+    paging.addUpdateListener(frame -> {
+      // Layout or zoom may change while the animation is running.
+      int max = Math.max(0, computeVerticalScrollRange() - computeVerticalScrollExtent());
+      scrollTo(getScrollX(), Math.min(max, (int)frame.getAnimatedValue()));
+    });
+    paging.start();
+  }
+
+  void stopPaging() {
+    if (paging != null) {
+      paging.cancel();
+      paging = null;
+    }
+  }
+
+  @Override public boolean onTouchEvent(MotionEvent event) {
+    if (event.getActionMasked() == MotionEvent.ACTION_DOWN) stopPaging();
+    return super.onTouchEvent(event);
+  }
+
+  @Override protected void onDetachedFromWindow() {
+    stopPaging();
+    super.onDetachedFromWindow();
+  }
+}

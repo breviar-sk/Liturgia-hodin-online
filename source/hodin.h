@@ -21034,6 +21034,9 @@ const char* menu_text_buttons[POCET_JAZYKOV + 1] =
 const char* menu_text_reading_navigation[POCET_JAZYKOV + 1] =
 { "Navigácia pri čítaní", "Navigace při čtení", "Reading navigation", "Navigatio in lectione", "", "Navigace při čtení", "Navigáció olvasás közben", "Reading navigation", "Reading navigation", "Leiðsögn við lestur", "Reading navigation", "Reading navigation", /* STRING_1_FOR_NEW_LANGUAGE */ };
 
+const char* menu_text_page_overlap[POCET_JAZYKOV + 1] =
+{ "Prekryv stránok (%)", "Překryv stránek (%)", "Page overlap (%)", "Superpositio paginarum (%)", "", "Překryv stránek (%)", "Oldalak átfedése (%)", "Перекрытие страниц (%)", "Перакрыццё старонак (%)", "Skörun síðna (%)", "Solapamiento de páginas (%)", "Səhifələrin üst-üstə düşməsi (%)", /* STRING_1_FOR_NEW_LANGUAGE */ };
+
 const char* menu_text_appearance_other[POCET_JAZYKOV + 1] =
 { "Ostatné", "Ostatní", "Other", "Alia", "", "Ostatní", "Egyéb", "Прочее", "Іншае", "Annað", "Otros", "Digər", /* STRING_1_FOR_NEW_LANGUAGE */ };
 

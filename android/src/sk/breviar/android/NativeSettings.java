@@ -23,6 +23,7 @@ final class NativeSettings {
       switch (entry.handler) {
         case "language.select":
         case "device.reading-navigation": return entry.control.equals("choice");
+        case "device.page-overlap": return entry.control.equals("number");
         case "language.use-for-interface":
         case "device.eink":
         case "device.volume-paging":
@@ -68,6 +69,17 @@ final class NativeSettings {
     }
     if (entry.handler.equals("appearance.font")) {
       fonts.bind(row);
+      return true;
+    }
+    if (entry.handler.equals("device.page-overlap")) {
+      row.setActionView(R.layout.widget_int);
+      row.getActionView().setContentDescription(row.getTitle());
+      row.getActionView().setSaveEnabled(false);
+      activity.handleInt(row.getItemId(), 0, ReadingNavigation.MAX_OVERLAP, new SettingsActivity.IntOption() {
+        public int get() { return ReadingNavigation.overlap(activity); }
+        public void set(int value) { ReadingNavigation.setOverlap(activity, value); }
+        public void reset() { set(ReadingNavigation.DEFAULT_OVERLAP); }
+      });
       return true;
     }
     if (entry.handler.equals("speech.help")) {

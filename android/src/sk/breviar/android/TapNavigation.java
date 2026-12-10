@@ -8,7 +8,6 @@ import android.util.Log;
 import android.view.MotionEvent;
 import android.view.ViewConfiguration;
 import android.webkit.JavascriptInterface;
-import android.webkit.WebView;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
@@ -20,12 +19,15 @@ import org.json.JSONObject;
 /** The HTML classifies and arbitrates taps; this controller validates their lifetime
  * and performs native actions. All mutable state except settingsJson stays on UI. */
 final class TapNavigation {
+  interface PageAction { void turn(boolean down); }
+
   private static final int READY_RETRY_DELAY_MS = 250;
   private static final int MAX_READY_RETRIES = 4;
-  private final WebView view;
+  private final PagingWebView view;
   private final int port;
   private final boolean inlineContent;
   private final Runnable fullscreen;
+  private final PageAction page;
   private final Handler ui = new Handler(Looper.getMainLooper());
   private final int slop, doubleSlop;
   private ReadingNavigation.Mode mode = ReadingNavigation.Mode.SCROLL;
@@ -45,11 +47,12 @@ final class TapNavigation {
     }
   };
 
-  TapNavigation(WebView view, int port, boolean inlineContent, Runnable fullscreen) {
+  TapNavigation(PagingWebView view, int port, boolean inlineContent, Runnable fullscreen, PageAction page) {
     this.view = view;
     this.port = port;
     this.inlineContent = inlineContent;
     this.fullscreen = fullscreen;
+    this.page = page;
     ViewConfiguration configuration = ViewConfiguration.get(view.getContext());
     slop = configuration.getScaledTouchSlop();
     doubleSlop = configuration.getScaledDoubleTapSlop();
@@ -108,6 +111,7 @@ final class TapNavigation {
   }
 
   void pageStarted(String url) {
+    view.stopPaging();
     Uri uri = Uri.parse(url == null ? "" : url);
     localPage = (inlineContent && "data".equals(uri.getScheme())) ||
         (port > 0 && "http".equals(uri.getScheme()) && "127.0.0.1".equals(uri.getHost())
@@ -126,6 +130,7 @@ final class TapNavigation {
   void setActive(boolean value) {
     if (active == value) return;
     active = value;
+    if (!active) view.stopPaging();
     invalidate(true);
   }
 
@@ -138,6 +143,7 @@ final class TapNavigation {
 
   void close() {
     active = false;
+    view.stopPaging();
     invalidate(false);
     ui.removeCallbacksAndMessages(null);
     view.setOnTouchListener(null);
@@ -226,7 +232,7 @@ final class TapNavigation {
         if (action.equals("fullscreen")) {
           if (fullscreen != null) fullscreen.run();
         } else {
-          EinkUi.page(view, action.equals("down"));
+          page.turn(action.equals("down"));
         }
       });
     });

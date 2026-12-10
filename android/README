@@ -95,7 +95,7 @@ Text selection, links, zoom and touch scrolling remain available.
 
 Reading navigation:
 
-Settings > Display > Reading navigation offers scrolling only, navigation
+Settings > Device > Navigation > Reading navigation offers scrolling only, navigation
 arrows in the text, up/down buttons below the page, tapping the top/bottom
 thirds, or tapping the left/right thirds of the reading area.
 Scrolling works in all five modes.
@@ -103,6 +103,11 @@ The choice applies to both standard and e-ink interfaces; changing
 appearance does not change navigation. Arrow position and down-only preferences
 remain available when arrows are selected. Bottom buttons also appear in help
 and other HTML dialogs.
+
+Page overlap is in the same Navigation section. It defaults to 5% of the
+visible reading area and can be set to 0–50%. Hardware paging keys, volume
+keys when enabled, in-text arrows, bottom buttons and tap zones all use it.
+Page turns animate in standard mode and jump immediately in e-ink mode.
 
 Existing arrow settings are retained. On upgrade, e-ink users without arrows
 keep their bottom buttons; other users keep ordinary scrolling. Arrow mode uses

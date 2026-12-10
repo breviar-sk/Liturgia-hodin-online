@@ -66,7 +66,7 @@ public class OrdinariumActivityTest {
     BreviarApp.setUrlOptions(context, options);
     BreviarApp.setOverrideLocale(context, false);
     Breviar reader = Robolectric.buildActivity(Breviar.class).get();
-    reader.wv = new WebView(context);
+    reader.wv = new PagingWebView(context, null);
     try {
       for (String language : new String[]{"sk", "cz", "c2", "hu", "la", "is"}) {
         BreviarApp.setString(context, "language", language);

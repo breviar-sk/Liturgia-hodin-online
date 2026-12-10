@@ -135,7 +135,7 @@ public class TtsHelpTest {
     Breviar reader = Robolectric.buildActivity(Breviar.class).get();
     reader.language = "sk";
     reader.need_to_reload_preferences = false;
-    reader.wv = new android.webkit.WebView(context);
+    reader.wv = new PagingWebView(context, null);
     try {
       for (int page = 0; page < 2; ++page) {
         for (boolean initiallyNight : new boolean[]{false, true}) {

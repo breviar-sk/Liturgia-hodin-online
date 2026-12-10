@@ -82,15 +82,18 @@ public class XmlSettingsActivityTest {
         + "</MenuItem>" + calendar
         + "<MenuItem Key='general.online-mode' Label='online' Control='choice' Handler='general.online-mode'/></MenuGroup>";
     if (full) {
-      menu += "<MenuGroup Key='device' Label='zariadenie'>";
-      for (String handler : new String[]{"eink", "volume-paging", "keep-awake", "do-not-disturb", "lock-zoom", "shared-appearance"}) {
-        menu += "<MenuItem Key='device." + handler + "' Label='" + handler + "' Control='toggle' Handler='device." + handler + "'/>";
-      }
-      menu += "<MenuItem Key='device.reading-navigation' Label='Navigácia pri čítaní' Control='choice' Handler='device.reading-navigation'>"
+      menu += "<MenuGroup Key='device' Label='zariadenie'>"
+          + "<MenuGroup Key='device.navigation' Label='Navigácia'>"
+          + "<MenuItem Key='device.reading-navigation' Label='Navigácia pri čítaní' Control='choice' Handler='device.reading-navigation'>"
           + "<MenuGroup Key='device.arrow-options' Label='Šípky'>"
           + "<MenuItem Key='device.arrows-left' Label='Šípky vľavo' Control='toggle' OptionRef='Left'/>"
           + "<MenuItem Key='device.down-arrow-only' Label='Len nadol' Control='toggle' OptionRef='Down'/>"
-          + "</MenuGroup></MenuItem>";
+          + "</MenuGroup></MenuItem>"
+          + "<MenuItem Key='device.page-overlap' Label='Prekryv stránok (%)' Control='number' Handler='device.page-overlap'/>"
+          + "</MenuGroup>";
+      for (String handler : new String[]{"eink", "volume-paging", "keep-awake", "do-not-disturb", "lock-zoom", "shared-appearance"}) {
+        menu += "<MenuItem Key='device." + handler + "' Label='" + handler + "' Control='toggle' Handler='device." + handler + "'/>";
+      }
       menu += "</MenuGroup><MenuGroup Key='appearance' Label='zobrazenie'>"
           + "<MenuItem Key='appearance.font' Label='Písmo' Control='font' Parameter='f' Default='' ResetValue='' Handler='appearance.font'/>"
           + "<MenuItem Key='appearance.night-mode' Label='nočný režim' Control='toggle' OptionRef='Night'/>"

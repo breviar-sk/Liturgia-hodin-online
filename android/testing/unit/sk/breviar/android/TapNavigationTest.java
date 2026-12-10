@@ -8,7 +8,6 @@ import android.os.SystemClock;
 import android.view.MotionEvent;
 import android.view.ViewConfiguration;
 import android.webkit.ValueCallback;
-import android.webkit.WebView;
 import java.time.Duration;
 import org.json.JSONObject;
 import org.junit.Test;
@@ -25,13 +24,11 @@ import org.robolectric.annotation.LooperMode;
 public class TapNavigationTest {
   private final Context context = RuntimeEnvironment.getApplication();
 
-  private static class Pages extends WebView {
-    int turns, jumps, configurations;
+  private static class Pages extends PagingWebView {
+    int turns, configurations;
     String lastConfiguration;
-    Pages(Context context) { super(context); layout(0, 0, 600, 800); }
-    @Override public boolean pageDown(boolean bottom) { ++turns; return true; }
-    @Override public boolean pageUp(boolean top) { --turns; return true; }
-    @Override public void scrollBy(int x, int y) { jumps += y; }
+    Pages(Context context) { super(context, null); layout(0, 0, 600, 800); }
+    @Override void page(boolean down) { turns += down ? 1 : -1; }
     @Override public void evaluateJavascript(String script, ValueCallback<String> callback) {
       ++configurations;
       lastConfiguration = script;
@@ -47,7 +44,7 @@ public class TapNavigationTest {
     return new JSONObject(taps.settings()).getString("token");
   }
   private TapNavigation ready(Pages pages, Runnable fullscreen) throws Exception {
-    TapNavigation taps = new TapNavigation(pages, 50000, false, fullscreen);
+    TapNavigation taps = new TapNavigation(pages, 50000, false, fullscreen, pages::page);
     taps.pageStarted("http://127.0.0.1:50000/l.cgi?qt=pdnes");
     taps.setMode(ReadingNavigation.Mode.TAPS);
     taps.setActive(true);
@@ -68,7 +65,7 @@ public class TapNavigationTest {
     idle();
   }
 
-  @Test public void unusedTapPagesImmediatelyOnceAndRetainsEinkPaging() throws Exception {
+  @Test public void unusedTapPagesImmediatelyOnceInEitherDirection() throws Exception {
     Pages pages = new Pages(context);
     TapNavigation taps = ready(pages, null);
     tap(taps, 1);
@@ -76,12 +73,10 @@ public class TapNavigationTest {
     taps.perform(token(taps), 1, "down");
     idle(); // No clock advance: there must be no double-tap wait.
     assertEquals(1, pages.turns);
-    BreviarApp.setEinkMode(context, true);
     tap(taps, 2);
     taps.perform(token(taps), 2, "up");
     idle();
-    assertEquals(1, pages.turns);
-    assertTrue(pages.jumps < 0 && pages.jumps > -800);
+    assertEquals(0, pages.turns);
     taps.close(); pages.destroy();
   }
 
@@ -214,15 +209,13 @@ public class TapNavigationTest {
       taps.ready(token(taps));
       taps.ready(previous); // A late acknowledgement cannot disable the current session.
       idle();
-      int turns = pages.turns, jumps = pages.jumps;
+      int turns = pages.turns;
       tap(taps, 1); taps.perform(token(taps), 1, "down"); idle();
-      if (eink) assertTrue(pages.jumps > jumps);
-      else assertEquals(turns + 1, pages.turns);
+      assertEquals(turns + 1, pages.turns);
       tap(taps, 2); taps.perform(token(taps), 2, "fullscreen"); idle();
       assertEquals(i + 1, fullscreen[0]);
       tap(taps, 3); taps.perform(token(taps), 3, "up"); idle();
       assertEquals(turns, pages.turns);
-      assertEquals(jumps, pages.jumps);
     }
     taps.close(); pages.destroy();
   }

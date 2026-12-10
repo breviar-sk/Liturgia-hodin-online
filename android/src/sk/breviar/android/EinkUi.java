@@ -91,16 +91,4 @@ final class EinkUi {
       for (int i = 0; i < group.getChildCount(); ++i) apply(group.getChildAt(i));
     }
   }
-
-  /** WebView.pageUp/pageDown animate. E-ink needs a single jump with 10% overlap. */
-  static void page(WebView view, boolean down) {
-    if (BreviarApp.getEinkMode(view.getContext())) {
-      int step = Math.max(1, Math.round(0.9f * view.getHeight()));
-      view.scrollBy(0, down ? step : -step);
-    } else if (down) {
-      view.pageDown(false);
-    } else {
-      view.pageUp(false);
-    }
-  }
 }
