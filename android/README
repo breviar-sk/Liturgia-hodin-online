@@ -87,9 +87,8 @@ then applied to the replacement screen. Return transitions are suppressed for
 the affected screens in both directions; ordinary navigation keeps its behavior.
 
 E-ink mode uses black text on white and outlined controls in native menus, with
-no activity/drawer transitions. When enabled, the bottom page buttons,
-existing in-text page actions, volume keys (when enabled) and hardware Page Up /
-Page Down keys jump without animated scrolling, with overlap between pages.
+no activity/drawer transitions. By default, page turns jump without animation
+and keep an overlap between pages.
 The drawer opens with the toolbar menu button instead of an animated edge swipe.
 Text selection, links, zoom and touch scrolling remain available.
 
@@ -104,10 +103,13 @@ appearance does not change navigation. Arrow position and down-only preferences
 remain available when arrows are selected. Bottom buttons also appear in help
 and other HTML dialogs.
 
-Page overlap is in the same Navigation section. It defaults to 5% of the
-visible reading area and can be set to 0–50%. Hardware paging keys, volume
-keys when enabled, in-text arrows, bottom buttons and tap zones all use it.
-Page turns animate in standard mode and jump immediately in e-ink mode.
+Use custom page overlap is enabled by default in the Navigation section.
+It uses 5% of the visible reading area by default and can be set to 0–50%.
+Custom page turns animate in standard mode and jump immediately in e-ink mode.
+Turn the switch off to use WebView's built-in page turns, which can animate in
+either appearance. The saved percentage is retained. Hardware paging keys,
+volume keys when enabled, in-text arrows, bottom buttons and tap zones all
+follow the switch.
 
 Existing arrow settings are retained. On upgrade, e-ink users without arrows
 keep their bottom buttons; other users keep ordinary scrolling. Arrow mode uses

@@ -60,7 +60,7 @@ class SettingsXmlTest(unittest.TestCase):
                     'device': ['device.navigation', 'device.eink', 'device.volume-paging',
                                'device.keep-awake', 'device.do-not-disturb', 'device.lock-zoom',
                                'device.shared-appearance'],
-                    'device.navigation': ['device.reading-navigation', 'device.page-overlap'],
+                    'device.navigation': ['device.reading-navigation', 'device.custom-page-overlap', 'device.page-overlap'],
                     'device.reading-navigation': ['device.arrow-options'],
                     'device.arrow-options': ['device.arrows-left', 'device.down-arrow-only'],
                     'prayers': ['prayers.inline-options', 'prayers.presentation', 'prayers.parts',
@@ -111,7 +111,7 @@ class SettingsXmlTest(unittest.TestCase):
                 self.assertEqual(actual['prayers.common'].attrib['ValueAttribute'], 'Id')
                 seen.update({key: node.tag for key, node in actual.items()})
         self.assertEqual(list(seen.values()).count('MenuGroup'), 26)
-        self.assertEqual(list(seen.values()).count('MenuItem'), 102)
+        self.assertEqual(list(seen.values()).count('MenuItem'), 103)
 
     def test_palette_submenus_and_complete_presets(self):
         for root in self.exports.values():

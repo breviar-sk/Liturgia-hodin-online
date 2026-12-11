@@ -7,6 +7,7 @@ import android.view.KeyEvent;
 /** Device-local paging controls, retaining the renderer's existing arrow option. */
 final class ReadingNavigation {
   private static final String PREFERENCE = "reading_navigation";
+  private static final String CUSTOM_OVERLAP = "custom_page_overlap";
   private static final String PAGE_OVERLAP = "page_overlap_percent";
   static final int DEFAULT_OVERLAP = 5;
   static final int MAX_OVERLAP = 50;
@@ -26,6 +27,14 @@ final class ReadingNavigation {
   }
 
   private ReadingNavigation() {}
+
+  static boolean usesCustomOverlap(Context context) {
+    return BreviarApp.getBoolean(context, CUSTOM_OVERLAP, true);
+  }
+
+  static void setCustomOverlap(Context context, boolean enabled) {
+    BreviarApp.setBoolean(context, CUSTOM_OVERLAP, enabled);
+  }
 
   static int overlap(Context context) {
     return context.getSharedPreferences(Util.prefname, 0).getInt(PAGE_OVERLAP, DEFAULT_OVERLAP);

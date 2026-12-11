@@ -21034,6 +21034,9 @@ const char* menu_text_buttons[POCET_JAZYKOV + 1] =
 const char* menu_text_reading_navigation[POCET_JAZYKOV + 1] =
 { "Navigácia pri čítaní", "Navigace při čtení", "Reading navigation", "Navigatio in lectione", "", "Navigace při čtení", "Navigáció olvasás közben", "Reading navigation", "Reading navigation", "Leiðsögn við lestur", "Reading navigation", "Reading navigation", /* STRING_1_FOR_NEW_LANGUAGE */ };
 
+const char* menu_text_custom_page_overlap[POCET_JAZYKOV + 1] =
+{ "Použiť vlastný prekryv stránok", "Použít vlastní překryv stránek", "Use custom page overlap", "Uti superpositione paginarum definita", "", "Použít vlastní překryv stránek", "Egyéni oldalátfedés használata", "Настроить перекрытие страниц", "Наладзіць перакрыццё старонак", "Nota sérsniðna skörun síðna", "Usar solapamiento de páginas personalizado", "Səhifələrin fərdi üst-üstə düşməsini tətbiq et", /* STRING_1_FOR_NEW_LANGUAGE */ };
+
 const char* menu_text_page_overlap[POCET_JAZYKOV + 1] =
 { "Prekryv stránok (%)", "Překryv stránek (%)", "Page overlap (%)", "Superpositio paginarum (%)", "", "Překryv stránek (%)", "Oldalak átfedése (%)", "Перекрытие страниц (%)", "Перакрыццё старонак (%)", "Skörun síðna (%)", "Solapamiento de páginas (%)", "Səhifələrin üst-üstə düşməsi (%)", /* STRING_1_FOR_NEW_LANGUAGE */ };
 

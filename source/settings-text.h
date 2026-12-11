@@ -143,6 +143,7 @@ extern const char* menu_text_prayers_celebration[POCET_JAZYKOV + 1];
 extern const char* menu_text_prayers_presentation[POCET_JAZYKOV + 1];
 extern const char* menu_text_prayers_readings[POCET_JAZYKOV + 1];
 extern const char* menu_text_reading_navigation[POCET_JAZYKOV + 1];
+extern const char* menu_text_custom_page_overlap[POCET_JAZYKOV + 1];
 extern const char* menu_text_page_overlap[POCET_JAZYKOV + 1];
 extern const char* menu_text_speech_help[POCET_JAZYKOV + 1];
 extern const char* menu_text_speech_psalm_pauses[POCET_JAZYKOV + 1];

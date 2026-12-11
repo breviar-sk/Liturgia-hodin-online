@@ -89,6 +89,7 @@ public class XmlSettingsActivityTest {
           + "<MenuItem Key='device.arrows-left' Label='Šípky vľavo' Control='toggle' OptionRef='Left'/>"
           + "<MenuItem Key='device.down-arrow-only' Label='Len nadol' Control='toggle' OptionRef='Down'/>"
           + "</MenuGroup></MenuItem>"
+          + "<MenuItem Key='device.custom-page-overlap' Label='Použiť vlastný prekryv stránok' Control='toggle' Handler='device.custom-page-overlap'/>"
           + "<MenuItem Key='device.page-overlap' Label='Prekryv stránok (%)' Control='number' Handler='device.page-overlap'/>"
           + "</MenuGroup>";
       for (String handler : new String[]{"eink", "volume-paging", "keep-awake", "do-not-disturb", "lock-zoom", "shared-appearance"}) {

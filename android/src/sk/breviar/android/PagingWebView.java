@@ -7,7 +7,7 @@ import android.view.MotionEvent;
 import android.view.animation.DecelerateInterpolator;
 import android.webkit.WebView;
 
-/** Pages by a fraction of the visible viewport, in the same pixels as WebView's scroll offset. */
+/** Uses WebView paging or advances by a configured fraction of the visible viewport. */
 public class PagingWebView extends WebView {
   private ValueAnimator paging;
   private int destination;
@@ -17,6 +17,12 @@ public class PagingWebView extends WebView {
   }
 
   void page(boolean down) {
+    if (!ReadingNavigation.usesCustomOverlap(getContext())) {
+      stopPaging();
+      if (down) pageDown(false);
+      else pageUp(false);
+      return;
+    }
     int viewport = computeVerticalScrollExtent();
     if (viewport <= 0) return;
     int step = viewport - Math.round(viewport * (ReadingNavigation.overlap(getContext()) / 100f));

@@ -27,6 +27,7 @@ final class NativeSettings {
         case "language.use-for-interface":
         case "device.eink":
         case "device.volume-paging":
+        case "device.custom-page-overlap":
         case "device.keep-awake":
         case "device.lock-zoom":
         case "device.shared-appearance":
@@ -106,6 +107,10 @@ final class NativeSettings {
       case "device.volume-paging": return new SettingsActivity.BooleanOption() {
         public boolean get() { return BreviarApp.getVolButtons(activity); }
         public void set(boolean value) { BreviarApp.setVolButtons(activity, value); }
+      };
+      case "device.custom-page-overlap": return new SettingsActivity.BooleanOption() {
+        public boolean get() { return ReadingNavigation.usesCustomOverlap(activity); }
+        public void set(boolean value) { ReadingNavigation.setCustomOverlap(activity, value); }
       };
       case "device.keep-awake": return new SettingsActivity.BooleanOption() {
         public boolean get() { return BreviarApp.getDimLock(activity); }
