@@ -9,6 +9,9 @@ import android.webkit.WebView;
 
 /** Uses WebView paging or advances by a configured fraction of the visible viewport. */
 public class PagingWebView extends WebView {
+  // Chromium WebView uses a fixed overlap in physical pixels.
+  private static final int WEBVIEW_OVERLAP_PX = 24;
+
   private ValueAnimator paging;
   private int destination;
 
@@ -17,7 +20,9 @@ public class PagingWebView extends WebView {
   }
 
   void page(boolean down) {
-    if (!ReadingNavigation.usesCustomOverlap(getContext())) {
+    boolean eink = BreviarApp.getEinkMode(getContext());
+    boolean customOverlap = ReadingNavigation.usesCustomOverlap(getContext());
+    if (!eink && !customOverlap) {
       stopPaging();
       if (down) pageDown(false);
       else pageUp(false);
@@ -25,15 +30,21 @@ public class PagingWebView extends WebView {
     }
     int viewport = computeVerticalScrollExtent();
     if (viewport <= 0) return;
-    int step = viewport - Math.round(viewport * (ReadingNavigation.overlap(getContext()) / 100f));
+    int step;
+    if (customOverlap) {
+      step = viewport - Math.round(viewport * (ReadingNavigation.overlap(getContext()) / 100f));
+    } else {
+      // The built-in page methods animate. Use their distance for an instant jump.
+      step = viewport > 2 * WEBVIEW_OVERLAP_PX ? viewport - WEBVIEW_OVERLAP_PX : viewport / 2;
+    }
     int start = getScrollY();
     // A second press during an animation advances from the previous target.
-    int base = paging != null && paging.isRunning() ? destination : start;
+    int base = !eink && paging != null && paging.isRunning() ? destination : start;
     stopPaging();
     int limit = Math.max(0, computeVerticalScrollRange() - viewport);
     destination = Math.max(0, Math.min(limit, base + (down ? step : -step)));
     if (destination == start) return;
-    if (BreviarApp.getEinkMode(getContext())) {
+    if (eink) {
       scrollTo(getScrollX(), destination);
       return;
     }

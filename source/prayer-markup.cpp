@@ -122,7 +122,7 @@ void InlineMarkup::open(Kind kind, bool enabled, const std::string& argument,
     frames_.push_back({kind, enabled, argument, "", closing});
 }
 
-void InlineMarkup::close(Kind kind, bool parentVisible) {
+void InlineMarkup::close(Kind kind, const std::string& name, bool parentVisible) {
     // Unmatched markers must not pop another construct or expose hidden text.
     if (frames_.empty() || frames_.back().kind != kind) return;
     const Frame frame = std::move(frames_.back());
@@ -142,6 +142,14 @@ void InlineMarkup::close(Kind kind, bool parentVisible) {
         emit(url.empty() ? frame.text : "<a href=\"" + escapeHtmlAttribute(url) + "\">" + frame.text + "</a>");
         break;
     }
+    case Kind::FullText:
+        // Psalm 55 mixes hard and soft markers to keep one div across fragments.
+        if (name == PARAM_PSALM_FULL_TEXT_END) {
+            emit(HTML_DIV_END);
+        } else if (name == PARAM_PSALM_FULL_TEXT_TXT_END) {
+            emit(HTML_SPAN_END);
+        }
+        break;
     default: emit(frame.closing); break;
     }
 }
@@ -248,7 +256,7 @@ bool InlineMarkup::marker(const Marker& marker, bool parentVisible) {
     };
     for (const auto& pair : pairs) {
         if (name == pair.end) {
-            close(pair.kind, parentVisible);
+            close(pair.kind, name, parentVisible);
             return true;
         }
         if (name != pair.begin) continue;
@@ -264,8 +272,11 @@ bool InlineMarkup::marker(const Marker& marker, bool parentVisible) {
             break;
         case Kind::FullText:
             show = show && option(BIT_OPT_0_ZALMY_FULL_TEXT);
-            if (name == PARAM_PSALM_FULL_TEXT_BEGIN) { opening = "<" HTML_DIV_PSALM_INDENT ">"; closing = HTML_DIV_END; }
-            if (name == PARAM_PSALM_FULL_TEXT_TXT_BEGIN) { opening = "<" HTML_SPAN_SMALL ">"; closing = HTML_SPAN_END; }
+            if (name == PARAM_PSALM_FULL_TEXT_BEGIN) {
+                opening = "<" HTML_DIV_PSALM_INDENT ">";
+            } else if (name == PARAM_PSALM_FULL_TEXT_TXT_BEGIN) {
+                opening = "<" HTML_SPAN_SMALL ">";
+            }
             break;
         case Kind::FootnoteReference: case Kind::Footnote: case Kind::Note:
             show = show && option(BIT_OPT_0_FOOTNOTES);

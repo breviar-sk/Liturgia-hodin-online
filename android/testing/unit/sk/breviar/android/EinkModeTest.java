@@ -342,16 +342,24 @@ public class EinkModeTest {
 
     ReadingNavigation.setCustomOverlap(context, false);
     view.page(false);
-    BreviarApp.setEinkMode(context, true);
     view.page(true);
     assertEquals(1, view.systemUp);
     assertEquals(1, view.systemDown);
     Shadows.shadowOf(android.os.Looper.getMainLooper()).idleFor(300, java.util.concurrent.TimeUnit.MILLISECONDS);
     assertEquals(position, view.getScrollY());
 
+    BreviarApp.setEinkMode(context, true);
+    view.page(true);
+    assertEquals(position + 776, view.getScrollY());
+    view.page(false);
+    assertEquals(position, view.getScrollY());
+
     ReadingNavigation.setCustomOverlap(context, true);
     view.page(true);
     assertEquals(position + 640, view.getScrollY());
+    Shadows.shadowOf(android.os.Looper.getMainLooper()).idleFor(300, java.util.concurrent.TimeUnit.MILLISECONDS);
+    assertEquals(position + 640, view.getScrollY());
+    assertEquals(1, view.systemUp);
     assertEquals(1, view.systemDown);
     view.destroy();
   }

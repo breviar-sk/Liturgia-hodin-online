@@ -87,8 +87,8 @@ then applied to the replacement screen. Return transitions are suppressed for
 the affected screens in both directions; ordinary navigation keeps its behavior.
 
 E-ink mode uses black text on white and outlined controls in native menus, with
-no activity/drawer transitions. By default, page turns jump without animation
-and keep an overlap between pages.
+no activity/drawer transitions. Page turns jump without animation with either
+overlap setting.
 The drawer opens with the toolbar menu button instead of an animated edge swipe.
 Text selection, links, zoom and touch scrolling remain available.
 
@@ -105,9 +105,9 @@ and other HTML dialogs.
 
 Use custom page overlap is enabled by default in the Navigation section.
 It uses 5% of the visible reading area by default and can be set to 0–50%.
-Custom page turns animate in standard mode and jump immediately in e-ink mode.
-Turn the switch off to use WebView's built-in page turns, which can animate in
-either appearance. The saved percentage is retained. Hardware paging keys,
+Turn the switch off to use WebView's built-in page turns in standard mode.
+In e-ink mode, the app uses the same distance as Chromium WebView but jumps
+immediately. The saved percentage is retained. Hardware paging keys,
 volume keys when enabled, in-text arrows, bottom buttons and tap zones all
 follow the switch.
 

@@ -33,7 +33,7 @@ private:
     };
     void open(Kind kind, bool enabled, const std::string& argument = "",
               const std::string& opening = "", const std::string& closing = "");
-    void close(Kind kind, bool parentVisible);
+    void close(Kind kind, const std::string& name, bool parentVisible);
     void emit(const std::string& html);
     bool symbol(const std::string& name, bool enabled);
     bool tts(const Marker& marker, bool enabled);

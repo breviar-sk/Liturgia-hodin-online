@@ -82,6 +82,33 @@ static unsigned occurrences(const std::string& text, const std::string& needle) 
     return count;
 }
 
+static void checkPsalm55OptionalVerse() {
+    for (const char* anchor : {"ZALM55_II", "ZALM55_II_PC"}) {
+        for (bool fullText : {false, true}) {
+            _global_opt[0] = fullText ? BIT_OPT_0_ZALMY_FULL_TEXT : 0;
+            initExport();
+            includeFile(PRM_DATUM, MODL_POSV_CITANIE, PARAM_ZALM2, "../include/z55.htm", anchor);
+            const std::string output = getExportedString();
+            closeExport();
+
+            const std::string indent = "<" HTML_DIV_PSALM_INDENT ">";
+            const auto first = output.find("Smrť nech sa vrhne na nich");
+            const auto last = output.find("je medzi nimi uprostred.]</p>");
+            expect(occurrences(output, indent) == (fullText ? 1u : 0u),
+                   "Psalm 55 has the wrong number of optional indentation blocks");
+            if (fullText) {
+                const auto begin = output.find(indent);
+                const auto end = output.find(HTML_DIV_END, begin);
+                expect(begin < first && first < last && last < end && end != std::string::npos,
+                       "Psalm 55's entire optional verse must stay inside one indentation block");
+            } else {
+                expect(first == std::string::npos && last == std::string::npos,
+                       "Psalm 55's optional verse was shown with full text disabled");
+            }
+        }
+    }
+}
+
 static void checkTtsMarkers() {
     for (bool voice : {false, true}) {
         _global_opt[0] = voice ? BIT_OPT_0_VOICE_OUTPUT : 0;
@@ -285,6 +312,7 @@ int main(int argc, char** argv) {
     checkLiturgicalMarkers();
     checkTemplateReferences();
     checkBibleLinks();
+    checkPsalm55OptionalVerse();
     if (failures) return 1;
     std::cout << "Prayer rendering fixtures passed\n";
 }
