@@ -7,9 +7,7 @@ import android.view.KeyEvent;
 /** Device-local paging controls, retaining the renderer's existing arrow option. */
 final class ReadingNavigation {
   private static final String PREFERENCE = "reading_navigation";
-  private static final String CUSTOM_OVERLAP = "custom_page_overlap";
   private static final String PAGE_OVERLAP = "page_overlap_percent";
-  static final int DEFAULT_OVERLAP = 5;
   static final int MAX_OVERLAP = 50;
 
   enum Mode {
@@ -28,21 +26,18 @@ final class ReadingNavigation {
 
   private ReadingNavigation() {}
 
-  static boolean usesCustomOverlap(Context context) {
-    return BreviarApp.getBoolean(context, CUSTOM_OVERLAP, true);
-  }
-
-  static void setCustomOverlap(Context context, boolean enabled) {
-    BreviarApp.setBoolean(context, CUSTOM_OVERLAP, enabled);
-  }
-
   static int overlap(Context context) {
-    return context.getSharedPreferences(Util.prefname, 0).getInt(PAGE_OVERLAP, DEFAULT_OVERLAP);
+    int defaultOverlap = BreviarApp.getEinkMode(context) ? 10 : 5;
+    return context.getSharedPreferences(Util.prefname, 0).getInt(PAGE_OVERLAP, defaultOverlap);
   }
 
   static void setOverlap(Context context, int percent) {
     context.getSharedPreferences(Util.prefname, 0).edit()
         .putInt(PAGE_OVERLAP, Math.max(0, Math.min(MAX_OVERLAP, percent))).apply();
+  }
+
+  static void resetOverlap(Context context) {
+    context.getSharedPreferences(Util.prefname, 0).edit().remove(PAGE_OVERLAP).apply();
   }
 
   static int pageDirection(Context context, int key) {

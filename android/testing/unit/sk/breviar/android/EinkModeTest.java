@@ -291,12 +291,9 @@ public class EinkModeTest {
   }
 
   private static class PagingView extends PagingWebView {
-    int systemUp, systemDown;
     PagingView(Context context) { super(context, null); }
     @Override protected int computeVerticalScrollRange() { return 2400; }
     @Override protected int computeVerticalScrollExtent() { return 800; }
-    @Override public boolean pageUp(boolean top) { assertFalse(top); ++systemUp; return true; }
-    @Override public boolean pageDown(boolean bottom) { assertFalse(bottom); ++systemDown; return true; }
   }
 
   @Test
@@ -304,10 +301,10 @@ public class EinkModeTest {
     PagingView view = new PagingView(context);
     BreviarApp.setEinkMode(context, true);
     view.page(true);
-    assertEquals(760, view.getScrollY());
+    assertEquals(720, view.getScrollY());
     ReadingNavigation.setOverlap(context, 20);
     view.page(true);
-    assertEquals(1400, view.getScrollY());
+    assertEquals(1360, view.getScrollY());
     view.page(true);
     assertEquals(1600, view.getScrollY());
     ReadingNavigation.setOverlap(context, 0);
@@ -333,34 +330,18 @@ public class EinkModeTest {
   }
 
   @Test
-  public void switchingToSystemPagingStopsCustomMotionAndSwitchingBackRestoresTheOverlap() {
+  public void pagingUsesAppearanceDefaultsAndIgnoresTheRemovedSwitch() {
     PagingView view = new PagingView(context);
-    ReadingNavigation.setOverlap(context, 20);
+    BreviarApp.setBoolean(context, "custom_page_overlap", false);
     view.page(true);
-    assertEquals(0, view.systemDown);
-    int position = view.getScrollY();
-
-    ReadingNavigation.setCustomOverlap(context, false);
-    view.page(false);
-    view.page(true);
-    assertEquals(1, view.systemUp);
-    assertEquals(1, view.systemDown);
     Shadows.shadowOf(android.os.Looper.getMainLooper()).idleFor(300, java.util.concurrent.TimeUnit.MILLISECONDS);
-    assertEquals(position, view.getScrollY());
+    assertEquals(760, view.getScrollY());
 
     BreviarApp.setEinkMode(context, true);
     view.page(true);
-    assertEquals(position + 776, view.getScrollY());
+    assertEquals(1480, view.getScrollY());
     view.page(false);
-    assertEquals(position, view.getScrollY());
-
-    ReadingNavigation.setCustomOverlap(context, true);
-    view.page(true);
-    assertEquals(position + 640, view.getScrollY());
-    Shadows.shadowOf(android.os.Looper.getMainLooper()).idleFor(300, java.util.concurrent.TimeUnit.MILLISECONDS);
-    assertEquals(position + 640, view.getScrollY());
-    assertEquals(1, view.systemUp);
-    assertEquals(1, view.systemDown);
+    assertEquals(760, view.getScrollY());
     view.destroy();
   }
 

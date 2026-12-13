@@ -399,7 +399,6 @@ Element menuXml() {
 						toggle("device.down-arrow-only", XML_BIT_OPT_0_TRANSPARENT_NAV_DOWN_ONLY),
 					}),
 				}),
-				item("device.custom-page-overlap", menuText(menu_text_custom_page_overlap), "toggle", {{"Handler", "device.custom-page-overlap"}}),
 				item("device.page-overlap", menuText(menu_text_page_overlap), "number", {{"Handler", "device.page-overlap"}}),
 			}),
 			item("device.eink", menuText(menu_text_device_eink), "toggle", {{"Handler", "device.eink"}}),

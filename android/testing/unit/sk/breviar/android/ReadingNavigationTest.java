@@ -7,7 +7,6 @@ import android.content.Intent;
 import android.view.KeyEvent;
 import android.view.MenuItem;
 import android.view.View;
-import android.widget.CompoundButton;
 import org.json.JSONObject;
 import org.junit.Test;
 import org.junit.runner.RunWith;
@@ -126,12 +125,10 @@ public class ReadingNavigationTest {
         Robolectric.buildActivity(XmlSettingsActivity.class, intent).setup()) {
       XmlSettingsActivity activity = controller.get();
       XmlSettingsActivityTest.awaitSettings(activity);
-      CompoundButton toggle = (CompoundButton)activity.menuItem("device.custom-page-overlap").getActionView();
-      assertTrue(toggle.isChecked());
       MenuItem row = activity.menuItem("device.page-overlap");
       assertTrue(row.isEnabled());
       android.widget.TextView value = row.getActionView().findViewById(R.id.int_widget_textview);
-      assertEquals("5", value.getText().toString());
+      assertEquals("10", value.getText().toString());
       activity.navigationView.getMenu().performIdentifierAction(row.getItemId(), 0);
       activity.getSupportFragmentManager().executePendingTransactions();
       SettingsActivity.IntAlertDialogFragment dialog = (SettingsActivity.IntAlertDialogFragment)
@@ -140,29 +137,27 @@ public class ReadingNavigationTest {
       dialog.Ok();
       assertEquals("0", value.getText().toString());
       dialog.dismiss();
-      toggle.performClick();
-      assertFalse(row.isEnabled());
     }
+    BreviarApp.setEinkMode(context, false);
     try (ActivityController<XmlSettingsActivity> controller =
         Robolectric.buildActivity(XmlSettingsActivity.class, intent).setup()) {
       XmlSettingsActivity activity = controller.get();
       XmlSettingsActivityTest.awaitSettings(activity);
-      assertEquals(0, ReadingNavigation.overlap(activity));
       MenuItem row = activity.menuItem("device.page-overlap");
-      CompoundButton toggle = (CompoundButton)activity.menuItem("device.custom-page-overlap").getActionView();
-      assertFalse(toggle.isChecked());
-      assertFalse(row.isEnabled());
-      toggle.performClick();
       assertTrue(row.isEnabled());
-      assertEquals(0, ReadingNavigation.overlap(activity));
+      android.widget.TextView value = row.getActionView().findViewById(R.id.int_widget_textview);
+      assertEquals("0", value.getText().toString());
       activity.navigationView.getMenu().performIdentifierAction(row.getItemId(), 0);
       activity.getSupportFragmentManager().executePendingTransactions();
       SettingsActivity.IntAlertDialogFragment dialog = (SettingsActivity.IntAlertDialogFragment)
           activity.getSupportFragmentManager().findFragmentByTag("dialog");
       dialog.Default();
+      assertEquals("5", value.getText().toString());
       dialog.dismiss();
     }
     assertEquals(5, ReadingNavigation.overlap(context));
+    BreviarApp.setEinkMode(context, true);
+    assertEquals(10, ReadingNavigation.overlap(context));
     assertEquals(originalOptions, BreviarApp.getUrlOptions(context));
   }
 

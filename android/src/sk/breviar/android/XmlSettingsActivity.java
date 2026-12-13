@@ -314,12 +314,6 @@ public class XmlSettingsActivity extends SettingsActivity {
   @Override public void updateMenu() {
     super.updateMenu();
     if (settings == null || nativeSettings == null) return;
-    MenuItem overlap = rows.get("device.page-overlap");
-    boolean customOverlap = ReadingNavigation.usesCustomOverlap(this);
-    if (overlap != null && overlap.isEnabled() != customOverlap) {
-      overlap.setEnabled(customOverlap);
-      overlap.getActionView().setEnabled(customOverlap);
-    }
     for (Map.Entry<String, MenuItem> row : rows.entrySet()) {
       SettingsXml.MenuEntry entry = settings.findEntry(row.getKey());
       if (entry == null || !entry.control.equals("choice")) continue;
