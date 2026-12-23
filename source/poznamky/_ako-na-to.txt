@@ -11,6 +11,67 @@ Všeobecné pokyny:
 
 __________________________________________________________________________________________________________________________________________
 
+2026-12-22: generovanie modlitieb pre rok 2027, iba jedno HTML + plain
+
+	SK predgenerovanie
+
+	-- žiadne pevné súèasti modlitieb (Sláva Otcu; chválospevy Benediktus, Magnifikat, Nunk dimittis, Te Deum; rubriky; zakonèenia modlitieb; dlhé responzóriá v posv. èítaniach; opakovanie zvolaní v prosbách), doplnková psalmódia ("(alt)" tlaèidlo)
+		.\breviar.exe -qpbm -d1 -m1 -r2027 -f31 -g12 -p2027 -b"robSK.bat" -jsk -nbreviar.exe -i"..\..\..\include\" -usimple -M2 -00 -132 -2128
+		-- 2027-sk-short
+
+	-- bez buttonov + všetky pevné súèasti modlitieb (Sláva Otcu; chválospevy Benediktus, Magnifikat, Nunk dimittis, Te Deum; rubriky; zakonèenia modlitieb; dlhé responzóriá v posv. èítaniach; opakovanie zvolaní v prosbách), doplnková psalmódia ("(alt)" tlaèidlo)
+		.\breviar.exe -qpbm -d1 -m1 -r2027 -f31 -g12 -p2027 -b"robSK.bat" -jsk -nbreviar.exe -i"..\..\..\include\" -usimple -M3 -00 -134239 -2128 -48
+		-- 2027-sk-plain
+
+	LA predgenerovanie
+
+	-- bez buttonov + všetky pevné súèasti modlitieb (Sláva Otcu; chválospevy Benediktus, Magnifikat, Nunk dimittis, Te Deum; rubriky; zakonèenia modlitieb; dlhé responzóriá v posv. èítaniach; opakovanie zvolaní v prosbách), doplnková psalmódia ("(alt)" tlaèidlo)
+		.\breviar.exe -qpbm -d1 -m1 -r2027 -f31 -g12 -p2027 -b"robLA.bat" -jla -nbreviar.exe -i"..\..\..\include\" -usimple -M3 -00 -134239 -2128 -48
+		-- 2027-la-plain
+
+	-- niektoré pevné súèasti modlitieb (chválospevy Benediktus, Magnifikat, Nunk dimittis, Te Deum; rubriky; zakonèenia modlitieb; dlhé responzóriá v posv. èítaniach; opakovanie zvolaní v prosbách), doplnková psalmódia ("(alt)" tlaèidlo); neberú sa èasti zo spol. èastí na spomienky
+		.\breviar.exe -qpbm -d1 -m1 -r2027 -f31 -g12 -p2027 -b"robLA.bat" -jla -nbreviar.exe -i"..\..\..\include\" -usimple -M2 -00 -15191 -2224
+		-- 2027-la-handy
+
+	HU predgenerovanie
+	-- žiadne pevné súèasti modlitieb (Sláva Otcu; chválospevy Benediktus, Magnifikat, Nunk dimittis, Te Deum; rubriky; zakonèenia modlitieb), doplnková psalmódia ("(alt)" tlaèidlo)
+		.\breviar.exe -qpbm -d1 -m1 -r2027 -f31 -g12 -p2027 -b"robHU.bat" -jhu -nbreviar.exe -i"..\..\..\include_hu\" -usimple -M2 -00 -132 -2128
+		-- 2027-hu-short
+
+	-- bez buttonov + všetky pevné súèasti modlitieb (Sláva Otcu; chválospevy Benediktus, Magnifikat, Nunk dimittis, Te Deum; rubriky; zakonèenia modlitieb), doplnková psalmódia ("(alt)" tlaèidlo)
+		.\breviar.exe -qpbm -d1 -m1 -r2027 -f31 -g12 -p2027 -b"robHU.bat" -jhu -nbreviar.exe -i"..\..\..\include_hu\" -usimple -M3 -00 -134239 -2128 -48
+		-- 2027-hu-plain
+
+	CZ predgenerovanie
+
+	-- žiadne pevné súèasti modlitieb (Sláva Otcu; chválospevy Benediktus, Magnifikat, Nunk dimittis, Te Deum; rubriky; zakonèenia modlitieb), doplnková psalmódia ("(alt)" tlaèidlo)
+		.\breviar.exe -qpbm -d1 -m1 -r2027 -f31 -g12 -p2027 -b"robCZ.bat" -jcz -nbreviar.exe -i"..\..\..\include_cz\" -usimple -M2 -00 -132 -2128
+		-- 2027-cz-short
+
+	-- hymny k volnému výbìru, žiadne pevné súèasti modlitieb (Sláva Otcu; chválospevy Benediktus, Magnifikat, Nunk dimittis, Te Deum; rubriky; zakonèenia modlitieb), doplnková psalmódia ("(alt)" tlaèidlo)
+		.\breviar.exe -qpbm -d1 -m1 -r2027 -f31 -g12 -p2027 -b"robCZ.bat" -jcz -nbreviar.exe -i"..\..\..\include_cz\" -usimple -M2 -00 -132 -2128 -58192
+		-- 2027-cz-hvv-short
+
+	-- bez buttonov + všetky pevné súèasti modlitieb (Sláva Otcu; chválospevy Benediktus, Magnifikat, Nunk dimittis, Te Deum; rubriky; zakonèenia modlitieb), doplnková psalmódia ("(alt)" tlaèidlo)
+		.\breviar.exe -qpbm -d1 -m1 -r2027 -f31 -g12 -p2027 -b"robCZ.bat" -jcz -nbreviar.exe -i"..\..\..\include_cz\" -usimple -M3 -00 -134239 -2128 -48
+		-- 2027-cz-plain
+
+	-- hymny k volnému výbìru, bez buttonov + všetky pevné súèasti modlitieb (Sláva Otcu; chválospevy Benediktus, Magnifikat, Nunk dimittis, Te Deum; rubriky; zakonèenia modlitieb), doplnková psalmódia ("(alt)" tlaèidlo)
+		.\breviar.exe -qpbm -d1 -m1 -r2027 -f31 -g12 -p2027 -b"robCZ.bat" -jcz -nbreviar.exe -i"..\..\..\include_cz\" -usimple -M3 -00 -134239 -2128 -58192 -48
+		-- 2027-cz-hvv-plain
+
+	CZOP predgenerovanie
+
+	-- žiadne pevné súèasti modlitieb (Sláva Otcu; chválospevy Benediktus, Magnifikat, Nunk dimittis, Te Deum; rubriky; zakonèenia modlitieb; dlhé responzóriá v posv. èítaniach; opakovanie zvolaní v prosbách), doplnková psalmódia ("(alt)" tlaèidlo)
+		.\breviar.exe -qpbm -d1 -m1 -r2027 -f31 -g12 -p2027 -b"robCZop.bat" -jc2 -nbreviar.exe -i"..\..\..\include_czop\" -usimple -M2 -00 -132 -2128
+		-- 2027-czop-short
+
+	-- bez buttonov + všetky pevné súèasti modlitieb (Sláva Otcu; chválospevy Benediktus, Magnifikat, Nunk dimittis, Te Deum; rubriky; zakonèenia modlitieb; dlhé responzóriá v posv. èítaniach; opakovanie zvolaní v prosbách), doplnková psalmódia ("(alt)" tlaèidlo)
+		.\breviar.exe -qpbm -d1 -m1 -r2027 -f31 -g12 -p2027 -b"robCZop.bat" -jc2 -nbreviar.exe -i"..\..\..\include_czop\" -usimple -M3 -00 -134239 -2128 -48
+		-- 2027-czop-plain
+
+__________________________________________________________________________________________________________________________________________
+
 2026-01-01: generovanie modlitieb pre rok 2026, iba jedno HTML + plain
 
 	SK predgenerovanie
